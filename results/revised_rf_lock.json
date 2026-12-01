@@ -1,0 +1,385 @@
+{
+  "protocol": "patient-grouped out-of-fold selection; revised evaluation of previously inspected held-out cohort",
+  "seed": 42,
+  "n_folds": 6,
+  "rf_params": {
+    "n_estimators": 300,
+    "max_features": "sqrt",
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 42
+  },
+  "negative_sampling_per_fit": 200000,
+  "candidate_k": [
+    1,
+    3,
+    5,
+    8
+  ],
+  "candidate_theta": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "selection_rule": "maximise pooled event sensitivity subject to FA/h <= 1.0; ties -> lower FA/h, then lower median delay",
+  "fallback_rule": "if no setting meets FA/h target: minimise FA/h, then maximise pooled event sensitivity, then minimise median detection delay",
+  "ranking_method": "mean channel-summed RF impurity importance, fitted only on each fold's training patients",
+  "folds": [
+    {
+      "fold": 1,
+      "train_patients": [
+        "chb02",
+        "chb05",
+        "chb06",
+        "chb07",
+        "chb08",
+        "chb09",
+        "chb10",
+        "chb12",
+        "chb14",
+        "chb15",
+        "chb16",
+        "chb17",
+        "chb18",
+        "chb19",
+        "chb20",
+        "chb22",
+        "chb23"
+      ],
+      "validation_patients": [
+        "chb04"
+      ],
+      "n_train_positive": 4234,
+      "n_train_negative_total": 1122825,
+      "n_train_negative_sampled": 200000,
+      "fold_top8": [
+        "T7-P7",
+        "P7-O1",
+        "C4-P4",
+        "CZ-PZ",
+        "T8-P8",
+        "FZ-CZ",
+        "P3-O1",
+        "P8-O2"
+      ],
+      "fold_top4": [
+        "T7-P7",
+        "P7-O1",
+        "C4-P4",
+        "CZ-PZ"
+      ]
+    },
+    {
+      "fold": 2,
+      "train_patients": [
+        "chb02",
+        "chb04",
+        "chb05",
+        "chb06",
+        "chb07",
+        "chb08",
+        "chb10",
+        "chb12",
+        "chb15",
+        "chb16",
+        "chb17",
+        "chb18",
+        "chb20",
+        "chb22",
+        "chb23"
+      ],
+      "validation_patients": [
+        "chb09",
+        "chb14",
+        "chb19"
+      ],
+      "n_train_positive": 4080,
+      "n_train_negative_total": 1181088,
+      "n_train_negative_sampled": 200000,
+      "fold_top8": [
+        "T7-P7",
+        "FZ-CZ",
+        "P7-O1",
+        "P3-O1",
+        "CZ-PZ",
+        "T8-P8",
+        "F4-C4",
+        "C4-P4"
+      ],
+      "fold_top4": [
+        "T7-P7",
+        "FZ-CZ",
+        "P7-O1",
+        "P3-O1"
+      ]
+    },
+    {
+      "fold": 3,
+      "train_patients": [
+        "chb02",
+        "chb04",
+        "chb05",
+        "chb06",
+        "chb08",
+        "chb09",
+        "chb10",
+        "chb14",
+        "chb15",
+        "chb16",
+        "chb17",
+        "chb18",
+        "chb19",
+        "chb20",
+        "chb23"
+      ],
+      "validation_patients": [
+        "chb07",
+        "chb12",
+        "chb22"
+      ],
+      "n_train_positive": 3404,
+      "n_train_negative_total": 1185454,
+      "n_train_negative_sampled": 200000,
+      "fold_top8": [
+        "T7-P7",
+        "FZ-CZ",
+        "P7-O1",
+        "P3-O1",
+        "FP1-F7",
+        "T8-P8",
+        "CZ-PZ",
+        "F4-C4"
+      ],
+      "fold_top4": [
+        "T7-P7",
+        "FZ-CZ",
+        "P7-O1",
+        "P3-O1"
+      ]
+    },
+    {
+      "fold": 4,
+      "train_patients": [
+        "chb04",
+        "chb05",
+        "chb07",
+        "chb08",
+        "chb09",
+        "chb10",
+        "chb12",
+        "chb14",
+        "chb15",
+        "chb16",
+        "chb18",
+        "chb19",
+        "chb20",
+        "chb22",
+        "chb23"
+      ],
+      "validation_patients": [
+        "chb02",
+        "chb06",
+        "chb17"
+      ],
+      "n_train_positive": 4108,
+      "n_train_negative_total": 1182485,
+      "n_train_negative_sampled": 200000,
+      "fold_top8": [
+        "T7-P7",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-O1",
+        "F4-C4",
+        "C4-P4",
+        "T8-P8",
+        "P8-O2"
+      ],
+      "fold_top4": [
+        "T7-P7",
+        "FZ-CZ",
+        "CZ-PZ",
+        "P7-O1"
+      ]
+    },
+    {
+      "fold": 5,
+      "train_patients": [
+        "chb02",
+        "chb04",
+        "chb05",
+        "chb06",
+        "chb07",
+        "chb08",
+        "chb09",
+        "chb12",
+        "chb14",
+        "chb15",
+        "chb17",
+        "chb19",
+        "chb20",
+        "chb22"
+      ],
+      "validation_patients": [
+        "chb10",
+        "chb16",
+        "chb18",
+        "chb23"
+      ],
+      "n_train_positive": 3775,
+      "n_train_negative_total": 1168058,
+      "n_train_negative_sampled": 200000,
+      "fold_top8": [
+        "T7-P7",
+        "CZ-PZ",
+        "FZ-CZ",
+        "P7-O1",
+        "T8-P8",
+        "C4-P4",
+        "F4-C4",
+        "P8-O2"
+      ],
+      "fold_top4": [
+        "T7-P7",
+        "CZ-PZ",
+        "FZ-CZ",
+        "P7-O1"
+      ]
+    },
+    {
+      "fold": 6,
+      "train_patients": [
+        "chb02",
+        "chb04",
+        "chb06",
+        "chb07",
+        "chb09",
+        "chb10",
+        "chb12",
+        "chb14",
+        "chb16",
+        "chb17",
+        "chb18",
+        "chb19",
+        "chb22",
+        "chb23"
+      ],
+      "validation_patients": [
+        "chb05",
+        "chb08",
+        "chb15",
+        "chb20"
+      ],
+      "n_train_positive": 2524,
+      "n_train_negative_total": 1177620,
+      "n_train_negative_sampled": 200000,
+      "fold_top8": [
+        "T8-P8",
+        "P8-O2",
+        "C4-P4",
+        "T7-P7",
+        "CZ-PZ",
+        "C3-P3",
+        "F4-C4",
+        "P4-O2"
+      ],
+      "fold_top4": [
+        "T8-P8",
+        "P8-O2",
+        "C4-P4",
+        "T7-P7"
+      ]
+    }
+  ],
+  "channel_importance_mean": {
+    "FP1-F7": 0.039513020485767804,
+    "F7-T7": 0.04595954034595795,
+    "T7-P7": 0.12016357115835245,
+    "P7-O1": 0.07093987164740835,
+    "FP1-F3": 0.02867286717323944,
+    "F3-C3": 0.040999095143755604,
+    "C3-P3": 0.050474854071172394,
+    "P3-O1": 0.06181503752365706,
+    "FP2-F4": 0.03579699118561473,
+    "F4-C4": 0.06046353167525006,
+    "C4-P4": 0.06070038085784026,
+    "P4-O2": 0.04469610096017209,
+    "FP2-F8": 0.032989029669454474,
+    "F8-T8": 0.03838808917821392,
+    "T8-P8": 0.06511228401618706,
+    "P8-O2": 0.060382150197850676,
+    "FZ-CZ": 0.073891721566932,
+    "CZ-PZ": 0.06904186314317369
+  },
+  "channel_sets": {
+    "18": [
+      "FP1-F7",
+      "F7-T7",
+      "T7-P7",
+      "P7-O1",
+      "FP1-F3",
+      "F3-C3",
+      "C3-P3",
+      "P3-O1",
+      "FP2-F4",
+      "F4-C4",
+      "C4-P4",
+      "P4-O2",
+      "FP2-F8",
+      "F8-T8",
+      "T8-P8",
+      "P8-O2",
+      "FZ-CZ",
+      "CZ-PZ"
+    ],
+    "8": [
+      "T7-P7",
+      "FZ-CZ",
+      "P7-O1",
+      "CZ-PZ",
+      "T8-P8",
+      "P3-O1",
+      "C4-P4",
+      "F4-C4"
+    ],
+    "4": [
+      "T7-P7",
+      "FZ-CZ",
+      "P7-O1",
+      "CZ-PZ"
+    ]
+  },
+  "selected": {
+    "18": {
+      "k": 8,
+      "theta": 0.4,
+      "development_fa_target_met": true
+    },
+    "8": {
+      "k": 8,
+      "theta": 0.45,
+      "development_fa_target_met": true
+    },
+    "4": {
+      "k": 8,
+      "theta": 0.6,
+      "development_fa_target_met": true
+    }
+  }
+}

@@ -52,3 +52,19 @@ def test_evaluate_pooled():
     m = evaluate(win, p, sz, dur, theta=0.5, k=1)
     assert m["sensitivity"] == 1 and m["n_false_alarms"] == 0 and m["hours"] == 2
     assert m["median_delay_s"] == 4.0  # first window [500,504] decides at 504
+
+
+def test_smoothing_resets_at_recording_boundary():
+    starts = np.arange(0, 60 - 3, 2.0)
+    record = ["a"] * len(starts) + ["b"] * len(starts)
+    win = pd.DataFrame({
+        "record": record,
+        "patient": ["p"] * len(record),
+        "start_s": np.r_[starts, starts],
+    })
+    prob = np.zeros(len(win))
+    prob[len(starts) - 2:len(starts)] = 1.0
+    durations = pd.Series({"a": 60.0, "b": 60.0})
+    scored = evaluate(win, prob, pd.DataFrame(columns=["record", "start_s", "end_s"]),
+                      durations, theta=0.5, k=3)
+    assert scored["n_false_alarms"] == 1

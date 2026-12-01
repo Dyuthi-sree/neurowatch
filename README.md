@@ -56,28 +56,52 @@ and test sets are closest to 4/22 of all seizures and of all hours.
 | val | chb05 chb06 chb10 chb16 | 174.8 | 32 |
 | test | chb01 (+chb21) chb03 chb11 chb13 | 179.2 | 33 |
 
-## Pipeline
+## Windows PowerShell setup and commands
 
-```bash
-source .venv/bin/activate
-python scripts/download_data.py --patients all --workers 4   # resumable, ~42 GB without chb24
-python scripts/download_data.py --headers-only --patients all
-python scripts/dataset_summary.py      # Stage 1: counts, channel check, figures
-python scripts/make_split.py           # patient split
-python scripts/build_cache.py --workers 8   # Stage 2: filter, window, label, features (~2 min)
-python scripts/stage2_report.py
-python scripts/train_rf.py             # Stage 3: Random Forest + event-level evaluation
-python -m pytest tests -q
+Run commands from the repository root. The full CHB-MIT download is approximately 42 GB;
+the download command below is provided for reproducibility but has **not** been run here.
+Obtain approval/storage before downloading it.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest tests -q
 ```
+
+After obtaining the data, the full preprocessing and experiment sequence is:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\download_data.py --patients all --workers 4
+.\.venv\Scripts\python.exe scripts\download_data.py --headers-only --patients all
+.\.venv\Scripts\python.exe scripts\dataset_summary.py
+.\.venv\Scripts\python.exe scripts\make_split.py
+.\.venv\Scripts\python.exe scripts\build_cache.py --workers 8
+.\.venv\Scripts\python.exe scripts\stage2_report.py
+.\.venv\Scripts\python.exe scripts\train_rf.py
+.\.venv\Scripts\python.exe scripts\train_rf_cv.py
+.\.venv\Scripts\python.exe -m pytest tests -q
+```
+
+`train_rf.py` recreates the original baseline. `train_rf_cv.py` is a separate revised
+experiment: it makes six patient-grouped OOF folds from the 18 development patients,
+derives nested channel sets within each fold from training-only RF importance, chooses
+settings from OOF predictions, writes `results/revised_rf_lock.json`, then refits and
+scores the locked models on the previously inspected test cohort. It writes the revised
+RF comparison CSV and development-only sensitivity/false-alarm figure. It does not
+evaluate test sweeps.
+
+No Streamlit entry point exists yet. The dataset cache, CNN experiment, and demo are
+not currently available in this checkout; see [results/revised_summary.md](results/revised_summary.md).
 
 ## Stages
 
 1. Repo, downloader, dataset summary, channel availability, sample trace — done
 2. Preprocessing, windowing, caching, leakage tests — done (`results/stage2_report.md`)
 3. Random Forest baseline with event-level evaluation — done (`results/rf_all18_report.md`); see note below
-4. 1D CNN — todo
-5. 8 / 4 channel subsets — todo
-6. Streamlit dashboard — todo
+4. 1D CNN — not implemented or run
+5. 8 / 4 channel subsets — revised RF runner implemented; not run without the data cache
+6. Streamlit dashboard — no entry point found; no rubric/proposal was present to establish it as required
 
 ## Stage 3 note: RF operating point does not transfer from val to test
 

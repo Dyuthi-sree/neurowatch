@@ -30,36 +30,10 @@ from sklearn.metrics import average_precision_score, roc_auc_score  # noqa: E402
 from neurowatch import plotting as P  # noqa: E402
 from neurowatch.config import CACHE, CHANNELS_18, FIGURES, MODELS, RESULTS, SEED  # noqa: E402
 from neurowatch.evaluation import evaluate  # noqa: E402
+from neurowatch.experiment import (FA_TARGET, N_NEG, RF_PARAMS, SELECTION_RULE,  # noqa: E402
+                                   grid, select_baseline as select)
 from neurowatch.features import columns_for_channels, feature_columns  # noqa: E402
 from neurowatch.report import md_table  # noqa: E402
-
-N_NEG = 200_000
-RF_PARAMS = dict(n_estimators=300, max_features="sqrt", min_samples_leaf=5,
-                 class_weight="balanced_subsample", n_jobs=-1, random_state=SEED)
-THETAS = np.round(np.arange(0.05, 0.96, 0.05), 2)
-KS = [1, 3, 5, 8]
-FA_TARGET = 1.0
-SELECTION_RULE = (f"maximise validation sensitivity subject to FA/h <= {FA_TARGET}; ties -> lower FA/h, "
-                  "then lower median delay; if no setting meets the FA target, minimise FA/h")
-
-
-def grid(win, prob, sz, dur):
-    rows = []
-    for k in KS:
-        for th in THETAS:
-            m = evaluate(win, prob, sz, dur, theta=float(th), k=k)
-            m.pop("per_patient")
-            rows.append({"k": k, "theta": float(th), **m})
-    return pd.DataFrame(rows)
-
-
-def select(g: pd.DataFrame) -> pd.Series:
-    ok = g[g.fa_per_hour <= FA_TARGET]
-    if len(ok):
-        return ok.sort_values(["sensitivity", "fa_per_hour", "median_delay_s"],
-                              ascending=[False, True, True]).iloc[0]
-    return g.sort_values(["fa_per_hour", "sensitivity"], ascending=[True, False]).iloc[0]
-
 
 def main():
     ap = argparse.ArgumentParser()
